@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mimelchlo-logistics.pages.dev/</loc></url>
-  <url><loc>https://mimelchlo-logistics.pages.dev/af/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://mimelchlo-logistics.pages.dev/</loc><xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/"/><xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/"/></url>
+  <url><loc>https://mimelchlo-logistics.pages.dev/af/</loc><xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/"/><xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/"/></url>
 </urlset>
