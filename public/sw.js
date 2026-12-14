@@ -1,6 +1,6 @@
 'use strict';
 
-const cacheName = 'mimelchlo-public-v6';
+const cacheName = 'mimelchlo-public-v7';
 const shell = ['/', '/af/', '/af/locale.js', '/style.css', '/brand.webp', '/crest-520.webp', '/crest-760.webp', '/quote.js', '/experience.js', '/enquiry.js', '/providers.js', '/manifest.webmanifest'];
 
 self.addEventListener('install', event => {
