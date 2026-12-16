@@ -108,3 +108,27 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;paddin
   grid-template-columns:1fr;
  }
 }
+
+.whatsapp-contact{
+ position:fixed;
+ right:16px;
+ bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+ z-index:100;
+ background:#075e54;
+ color:#fff;
+ padding:13px 18px;
+ border-radius:28px;
+ font-weight:700;
+ font-size:14px;
+ text-decoration:none;
+ box-shadow:0 4px 18px #0005;
+ max-width:calc(100vw - 32px);
+}
+.whatsapp-contact:hover{
+ background:#064b43;
+ color:#fff;
+}
+.whatsapp-contact:focus-visible{
+ outline:3px solid #fff;
+ outline-offset:3px;
+}
