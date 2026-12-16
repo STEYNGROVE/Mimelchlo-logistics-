@@ -20,14 +20,20 @@ FREIGHT = re.compile(
     r"\b(?:freight|haulage|cartage|linehaul|road freight|"
     r"transport(?:ation)? of (?:goods|coal|materials|cargo|containers|"
     r"equipment|produce|fuel|water|commodities)|bulk transport|"
-    r"cargo transport|container transport)\b", re.IGNORECASE,
+    r"cargo transport|container transport|"
+    r"goods transport|freight forwarding|"
+    r"road haulage|heavy haulage|"
+    r"truck hire|truck rental|"
+    r"transport(?:ation)? of (?:grain|fertili[sz]er|"
+    r"stock|machinery|minerals|sand|aggregate|"
+    r"cement|pallets|waste|timber))\b", re.IGNORECASE,
 )
 
 
-def page_url(start, end, page):
+def page_url(start, end, page, page_size=PAGE_SIZE):
     return ENDPOINT + "?" + urlencode({
         "dateFrom": start.isoformat(), "dateTo": end.isoformat(),
-        "PageNumber": page, "PageSize": PAGE_SIZE,
+        "PageNumber": page, "PageSize": page_size,
     })
 
 
@@ -106,13 +112,15 @@ def normalize(raw, url):
     }
 
 
-def read_page(start: date, end: date, page: int, read=fetch):
-    url = page_url(start, end, page)
+def read_page(start: date, end: date, page: int, read=fetch, *, page_size=PAGE_SIZE):
+    if not 1 <= page_size <= 50:
+        raise ValueError('Invalid page size')
+    url = page_url(start, end, page, page_size)
     payload = read(url)
     if not isinstance(payload, dict) or not isinstance(payload.get("releases"), list):
         raise ValueError("Invalid OCDS release package")
     releases = payload["releases"]
-    if len(releases) > PAGE_SIZE:
+    if len(releases) > page_size:
         raise ValueError("Treasury returned more releases than requested")
     links = payload.get("links") or {}
     if not isinstance(links, dict):
@@ -121,7 +129,7 @@ def read_page(start: date, end: date, page: int, read=fetch):
     if more:
         from urllib.parse import parse_qs
         actual = urlsplit(links["next"])
-        expected = urlsplit(page_url(start, end, page + 1))
+        expected = urlsplit(page_url(start, end, page + 1, page_size))
         if (actual.scheme, actual.netloc, actual.path, parse_qs(actual.query)) != (
             expected.scheme, expected.netloc, expected.path, parse_qs(expected.query)
         ) or not releases:
