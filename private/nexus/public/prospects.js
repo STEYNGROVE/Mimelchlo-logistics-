@@ -80,3 +80,97 @@ form.addEventListener('submit',event=>{
   });
 });
 refresh().catch(error=>{status.textContent=error.message;});
+
+
+// NEXUS_PRIVATE_IMPORT_V1
+const importPanel = el('section');
+const importFile = el('input');
+importFile.type = 'file';
+importFile.accept = '.json,application/json';
+
+const importButton = el(
+  'button','Import researched prospects'
+);
+importButton.type = 'button';
+
+const importResult = el('pre');
+
+importPanel.append(
+  el('h3','Private commercial intelligence import'),
+  el('p','Import research prospects. No messages, bookings or payments are initiated.'),
+  importFile,importButton,importResult
+);
+
+form.before(importPanel);
+
+importButton.addEventListener('click',async ()=>{
+  importButton.disabled = true;
+
+  try {
+    const file = importFile.files[0];
+
+    if (!file || file.size > 500000) {
+      throw new Error('Select a JSON file under 500 KB');
+    }
+
+    const records = JSON.parse(await file.text());
+
+    if (!Array.isArray(records) ||
+        !records.length || records.length > 100) {
+      throw new Error('Expected 1–100 prospects');
+    }
+
+    for (const item of records) {
+      if (!item || item.action !== 'create' ||
+          item.contact || item.estimateCents != null) {
+        throw new Error('Invalid research-only import');
+      }
+    }
+
+    if (!window.confirm(
+      `Import ${records.length} research prospects?`
+    )) return;
+
+    let created = 0;
+    let duplicates = 0;
+    let failed = 0;
+
+    for (const item of records) {
+      try {
+        const response = await fetch(path,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            action:'create',
+            business:item.business,
+            source:item.source,
+            summary:item.summary,
+            industry:item.industry,
+            location:item.location,
+            requirement:item.requirement,
+            estimateCents:null
+          })
+        });
+
+        if (response.status === 201) created++;
+        else if (response.status === 409) duplicates++;
+        else failed++;
+
+      } catch {
+        failed++;
+      }
+
+      importResult.textContent =
+        `Created: ${created}\n` +
+        `Duplicates: ${duplicates}\n` +
+        `Failed: ${failed}`;
+    }
+
+    await refresh();
+
+  } catch(error) {
+    importResult.textContent = error.message;
+  } finally {
+    importButton.disabled = false;
+  }
+});
