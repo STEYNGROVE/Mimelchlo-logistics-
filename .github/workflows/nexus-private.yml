@@ -1,0 +1,51 @@
+name: Private NEXUS validation
+
+on:
+  pull_request:
+    paths:
+      - 'private/nexus/**'
+      - 'tests/nexus-import.cjs'
+      - '.github/workflows/nexus-private.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  commercial-import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: |
+          npm install --prefix /tmp/nexus-audit \
+            --no-audit --no-fund playwright@1.65.1
+
+      - run: |
+          /tmp/nexus-audit/node_modules/.bin/playwright \
+            install --with-deps chromium
+
+      - name: Test private commercial import
+        run: |
+          python -m http.server \
+            --bind 127.0.0.1 \
+            --directory private/nexus/public 8766 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 15); do
+            curl -fsS \
+              http://127.0.0.1:8766/prospects.html \
+              -o /dev/null 2>/dev/null && break
+            sleep 1
+          done
+
+          NODE_PATH=/tmp/nexus-audit/node_modules \
+            node tests/nexus-import.cjs
