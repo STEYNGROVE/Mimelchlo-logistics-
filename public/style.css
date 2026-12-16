@@ -83,3 +83,28 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;paddin
 #online-enquiry{margin-bottom:1rem}
 .consent{display:flex;align-items:flex-start;gap:.6rem}
 .consent input{width:1.15rem;min-height:1.15rem;flex:none;margin:.24rem 0 0}
+
+/* MIMELCHLO FLEET SHOWCASE */
+.fleet-showcase-grid {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;
+ margin:24px 0;
+}
+.fleet-showcase-grid a {
+ display:block;
+ overflow:hidden;
+ border-radius:12px;
+ border:1px solid #414147;
+}
+.fleet-showcase-grid img {
+ display:block;
+ width:100%;
+ aspect-ratio:16/10;
+ object-fit:cover;
+}
+@media(max-width:700px){
+ .fleet-showcase-grid {
+  grid-template-columns:1fr;
+ }
+}

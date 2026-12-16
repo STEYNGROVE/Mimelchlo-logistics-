@@ -1,5 +1,93 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://mimelchlo-logistics.pages.dev/</loc><xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/"/><xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/"/></url>
-  <url><loc>https://mimelchlo-logistics.pages.dev/af/</loc><xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/"/><xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/"/></url>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mimelchlo-logistics.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/" />
+  </url>
+  <url>
+    <loc>https://mimelchlo-logistics.pages.dev/af/</loc>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/af/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/" />
+  </url>
+  <url>
+    <loc>https://mimelchlo-logistics.pages.dev/fleet/</loc>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-m01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-m03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-night.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-pair.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-g460.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink-rain.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/red-trailers.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink-night.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-yard.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-front.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/fleet/" />
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/fleet/af/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/fleet/" />
+  </url>
+  <url>
+    <loc>https://mimelchlo-logistics.pages.dev/fleet/af/</loc>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-m01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-m03.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-night.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-pair.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/scania-g460.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink-rain.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/red-trailers.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/superlink-night.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-yard.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mimelchlo-logistics.pages.dev/fleet/fleet-front.webp</image:loc>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="en-ZA" href="https://mimelchlo-logistics.pages.dev/fleet/" />
+    <xhtml:link rel="alternate" hreflang="af-ZA" href="https://mimelchlo-logistics.pages.dev/fleet/af/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mimelchlo-logistics.pages.dev/fleet/" />
+  </url>
 </urlset>
