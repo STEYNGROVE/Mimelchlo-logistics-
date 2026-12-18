@@ -182,3 +182,21 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;paddin
 .motion-highway::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffb56818,transparent 40%,#405b9c30);animation:road-light 19s ease-in-out infinite}
 @keyframes road-light{0%,100%{opacity:.25}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.rig-wheel,.rig-beam,.motion-highway::before,.motion-highway::after{animation:none!important}}
+
+.motion-scenes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.motion-scene{position:absolute;inset:0;background-position:center right;background-size:cover;opacity:0;transition:opacity 1s}
+.motion-scene.motion-visible{opacity:1}
+.motion-scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101014f5,#101014b8 48%,#10101440)}
+.motion-label{font-size:.72rem;letter-spacing:.28em;font-weight:800;color:#ffd0d8}
+.motion-toggle{position:absolute;right:1rem;bottom:clamp(78px,11vw,124px);z-index:3;font-size:.8rem;min-height:44px}
+.motion-paused *,.motion-paused::after,.motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}
+.motion-gallery{width:min(94vw,1000px);max-height:90vh;padding:1rem;background:#16161c;color:white;border:1px solid #666;border-radius:12px}
+.motion-gallery::backdrop{background:#000d}
+.motion-gallery img{display:block;width:100%;max-height:70vh;object-fit:contain;margin:1rem 0}
+.motion-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.motion-progress span{border-top:3px solid #62626d;padding-top:.45rem;font-size:.85rem;color:var(--silver)}
+.motion-progress .complete{border-color:#ff9dad;color:white}
+@media(max-width:700px){.motion-scenes::after{background:linear-gradient(0deg,#101014 10%,#101014d9 55%,#10101455)}.motion-toggle{bottom:76px}.hero-inner{padding-bottom:135px}}
+.low-data .motion-scenes,.low-data .motion-toggle{display:none}
+@media(prefers-reduced-data:reduce){.motion-scenes{display:none}}
+@media(prefers-reduced-motion:reduce){.motion-scene{transition:none}}
