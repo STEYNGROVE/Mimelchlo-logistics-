@@ -171,3 +171,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;paddin
 .low-data .motion-highway{display:none}
 @media(prefers-reduced-motion:reduce){.motion-rig{animation:none;transform:translateX(12px)}}
 @media(prefers-reduced-data:reduce){.motion-highway{display:none}}
+
+.motion-highway::before{content:"";position:absolute;inset:auto 0 4px;height:3px;background:repeating-linear-gradient(90deg,transparent 0 42px,#d8d8df99 42px 80px,transparent 80px 100px);animation:road-flow 1.4s linear infinite}
+@keyframes road-flow{to{background-position:-100px 0}}
+.rig-wheel{transform-box:fill-box;transform-origin:center;animation:wheel-turn .65s linear infinite}
+@keyframes wheel-turn{to{transform:rotate(360deg)}}
+.rig-headlight{filter:drop-shadow(0 0 3px #fff4c7)}
+.rig-beam{opacity:.12;animation:headlight-cycle 19s ease-in-out infinite}
+@keyframes headlight-cycle{0%,100%{opacity:.1}45%,70%{opacity:.85}}
+.motion-highway::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#ffb56818,transparent 40%,#405b9c30);animation:road-light 19s ease-in-out infinite}
+@keyframes road-light{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rig-wheel,.rig-beam,.motion-highway::before,.motion-highway::after{animation:none!important}}
