@@ -35,7 +35,9 @@ async function verify(browser, name, options) {
     ]);
     const viewport = page.viewportSize();
     const mobile = viewport.width <= 700;
-    assert.equal(crest.width, mobile ? 260 : 380);
+    // The cinematic hero deliberately uses a compact, responsive crest.
+    const expectedCrestWidth = (mobile ? 120 : Math.min(190, Math.max(110, viewport.width * 0.15))) - 8;
+    assert.ok(Math.abs(crest.width - expectedCrestWidth) <= 1, `Unexpected crest width: ${crest.width}`);
     assert.equal(crest.height, crest.width);
     assert.equal(header.width, mobile ? 85 : 110);
     assert.ok(crest.x >= 0 && crest.x + crest.width <= viewport.width);
