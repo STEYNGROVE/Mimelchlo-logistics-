@@ -132,3 +132,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;paddin
  outline:3px solid #fff;
  outline-offset:3px;
 }
+
+/* Living public experience: real fleet imagery, responsive cinematic layout. */
+.top{background:#121216;border-bottom:1px solid #ffffff20}
+.top nav a{text-decoration:none;font-weight:650}
+.top nav a:hover{color:var(--light-red)}
+.hero{min-height: min(760px,90svh)}
+.hero::before{background:linear-gradient(90deg,#101014fa 0%,#101014d9 38%,#10101455 72%,#10101444),url('/fleet/superlink.webp') center right/cover}
+.hero-inner{max-width:87rem}
+.hero .crest-surround{width:clamp(110px,15vw,190px);margin:0 0 1.6rem}
+.hero h1{max-width:12ch;font-size:clamp(2.7rem,6.5vw,6.4rem)}
+.hero-inner>p:not(.eyebrow){max-width:58ch}
+.hero .actions{margin-top:1.7rem}
+.section{scroll-margin-top:1rem}
+.panel{box-shadow:0 12px 36px #0002}
+.fleet-showcase-grid a{position:relative;transition:transform .25s,border-color .25s}
+.fleet-showcase-grid a:hover{transform:translateY(-4px);border-color:var(--light-red)}
+.fleet-showcase-grid img{transition:transform .5s}
+.fleet-showcase-grid a:hover img{transform:scale(1.04)}
+.journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.journey-grid a{display:block;text-decoration:none;color:var(--white);padding:1.4rem;border:1px solid var(--border);border-radius:.7rem;background:linear-gradient(145deg,#25252d,#18181d);transition:border-color .2s,transform .2s}
+.journey-grid a:hover{border-color:var(--light-red);transform:translateY(-3px)}
+.journey-grid strong{display:block;font-size:1.25rem;margin:.5rem 0}
+.journey-grid small{color:var(--light-red);letter-spacing:.12em;font-weight:800}
+.journey-grid span{display:block;color:var(--silver)}
+@media(max-width:700px){.hero{min-height:640px}.hero::before{background:linear-gradient(0deg,#101014 5%,#101014ed 42%,#10101455),url('/fleet/superlink.webp') 65% top/cover}.hero .crest-surround{width:120px;margin-inline:0}.hero h1{font-size:clamp(2.4rem,9vw,4rem)}.journey-grid{grid-template-columns:1fr}.whatsapp-contact{bottom:calc(10px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:5rem}}
+.low-data .hero::before{background:linear-gradient(125deg,#16161c,#2c2028)}
+@media(prefers-reduced-data:reduce){.hero::before{background:linear-gradient(125deg,#16161c,#2c2028)}}
+@media(prefers-reduced-motion:reduce){.journey-grid a,.fleet-showcase-grid a,.fleet-showcase-grid img{transition:none;transform:none!important}}
